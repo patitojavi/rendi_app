@@ -1,54 +1,95 @@
-# RendiApp — Rendición de Caja Chica
+<div align="center">
+  <img src="assets/icon/app_icon.png" alt="Logo de RendiApp" width="104" />
+  <h1>RendiApp</h1>
+  <p>Gestión de rendiciones de caja chica</p>
+  <p>
+    <img src="https://img.shields.io/badge/Flutter-Dart-02569B?logo=flutter&logoColor=white" alt="Flutter y Dart" />
+    <img src="https://img.shields.io/badge/Datos-SQLite-0F766E?logo=sqlite&logoColor=white" alt="SQLite" />
+    <img src="https://img.shields.io/badge/Idioma-Espa%C3%B1ol-475569" alt="Español" />
+  </p>
+</div>
 
-Aplicación móvil desarrollada en **Flutter** (100% offline-first) para registrar gastos de caja chica con fotografías de boletas de respaldo y exportar informes mensuales listos para entregar.
+RendiApp permite registrar gastos de caja chica, adjuntar boletas y generar informes para entregar una rendición. Está desarrollada en Flutter y almacena los datos localmente para trabajar sin conexión a internet.
 
-## Funcionalidades principales
+## Funcionalidades
 
-- **Configuración inicial de Responsable y Empresas:** Registra tu nombre una sola vez y administra tus empresas (ej. *Mantenciones del Sur*, *Empresa de Seguridad*) con selección mediante menú desplegable.
-- **Gestión de ciclos de rendición:** Rango de fechas (`Desde` – `Hasta`), monto entregado de caja chica, cálculo en tiempo real de total gastado y saldo disponible.
-- **Captura de boletas:** Fotografía desde cámara o galería con recorte manual en móvil y compresión automática local para mantener los informes livianos.
-- **Exportación lista para entregar:**
-  - **Excel (`.xlsx`):** Encabezado con responsable, empresa, fechas y monto entregado; tabla de 3 columnas (`Fecha`, `Detalle / Descripción`, `Monto`) y fórmulas reales de Excel (`=SUM(...)`) para total gastado y saldo.
-  - **Word (`.docx`) o PDF (`.pdf`):** Documento de respaldo a elección del usuario con `Fecha`, `Descripción`, `Monto` (opcional) e imagen de la boleta con salto de página automático hacia la siguiente.
+- **Perfil y empresas** · Configura el nombre del responsable y administra las empresas asociadas a las rendiciones.
+- **Rendiciones** · Define un período y un monto asignado. Consulta el total gastado y el saldo disponible.
+- **Gastos y boletas** · Registra fecha, descripción y monto. Adjunta imágenes desde la cámara o la galería, con recorte y compresión local.
+- **Firma** · Guarda una firma para incorporarla a la rendición al cerrarla.
+- **Exportación** · Genera una planilla Excel y el respaldo de boletas en PDF, Word o ambos. Comparte los archivos desde la aplicación.
 
-## Estructura del proyecto
+## Formatos de salida
 
-```text
-lib/
-  main.dart
-  src/
-    app.dart
-    core/
-      formatters.dart
-      image_storage_service.dart
-    data/
-      database/app_database.dart
-      models/
-        empresa.dart
-        rendicion.dart
-        gasto.dart
-    providers/
-      app_providers.dart
-    services/
-      export/
-        excel_exporter.dart
-        pdf_exporter.dart
-        word_exporter.dart
-        report_export_service.dart
-    ui/
-      screens/
-        onboarding_screen.dart
-        home_screen.dart
-        nueva_rendicion_sheet.dart
-        rendicion_detail_screen.dart
-        gasto_form_screen.dart
-        export_sheet.dart
-        empresas_profile_screen.dart
-```
+| Formato | Contenido |
+| --- | --- |
+| Excel (`.xlsx`) | Datos de la rendición, detalle de gastos, fórmulas de total y saldo, y firma cuando está disponible. |
+| PDF (`.pdf`) | Respaldo de boletas con sus datos e imágenes. |
+| Word (`.docx`) | Respaldo editable de boletas con sus datos e imágenes. |
 
-## Cómo ejecutar
+La planilla Excel se genera junto con el formato de respaldo seleccionado.
+
+## Cómo usarla
+
+1. Configura el responsable y registra una empresa.
+2. Crea una rendición con sus fechas y monto asignado.
+3. Agrega los gastos y las fotografías de las boletas.
+4. Revisa el saldo y cierra la rendición con la firma correspondiente.
+5. Selecciona **Exportar informe** para generar y compartir los archivos.
+
+## Desarrollo
+
+### Requisitos
+
+- Flutter y Dart compatibles con la versión indicada en [`pubspec.yaml`](pubspec.yaml).
+- Un dispositivo o emulador configurado para la plataforma de destino.
+- Para iOS, macOS y Xcode.
+
+### Instalación
+
+Desde la raíz del proyecto, instala las dependencias y ejecuta la aplicación.
 
 ```bash
 flutter pub get
 flutter run
 ```
+
+Para consultar los dispositivos disponibles o seleccionar uno en particular, utiliza `flutter devices` y `flutter run -d <id>`.
+
+### Análisis y pruebas
+
+```bash
+flutter analyze
+flutter test
+```
+
+## Estructura del proyecto
+
+```text
+lib/
+├── main.dart                 # Punto de entrada
+└── src/
+    ├── app.dart              # Aplicación y tema
+    ├── core/                 # Formatos y almacenamiento de imágenes
+    ├── data/                 # Base de datos SQLite y modelos
+    ├── providers/            # Estado y dependencias con Riverpod
+    ├── services/export/      # Generación de Excel, PDF y Word
+    └── ui/                   # Pantallas y componentes
+assets/                       # Recursos gráficos
+test/                         # Pruebas automatizadas
+```
+
+## Tecnologías
+
+| Área | Tecnología |
+| --- | --- |
+| Interfaz | Flutter y Material 3 |
+| Estado | Riverpod |
+| Persistencia | SQLite mediante `sqflite` |
+| Imágenes | `image_picker`, `image_cropper` e `image` |
+| Exportación | `excel`, `pdf` y `archive` |
+| Compartir | `share_plus` |
+
+## Datos locales
+
+La base de datos, las imágenes y los informes se guardan en el almacenamiento de la aplicación. Los datos pueden perderse al desinstalarla. Conserva una copia de los informes que necesites archivar.
